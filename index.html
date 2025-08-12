@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Biblia RVA (PWA)</title>
+  <meta name="theme-color" content="#0b66ff" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preload" href="./questions.js" as="script" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📖</span>
+        <div>
+          <h1>Quiz Biblia RVA</h1>
+          <small>Reina Valera – Lenguaje Actual</small>
+        </div>
+      </div>
+      <button id="btnInstall" class="btn secondary" hidden>Instalar</button>
+    </header>
+
+    <main>
+      <!-- Pantalla Inicio / Dificultades -->
+      <section id="screen-start" class="card">
+        <h2>Elegí la dificultad</h2>
+        <div class="grid3">
+          <button class="btn diff" data-diff="facil">Fácil</button>
+          <button class="btn diff" data-diff="intermedio">Intermedio</button>
+          <button class="btn diff" data-diff="dificil">Difícil</button>
+        </div>
+        <p class="muted">Progreso guardado automáticamente (offline).</p>
+      </section>
+
+      <!-- Selector de Niveles -->
+      <section id="screen-levels" class="card hidden">
+        <div class="level-header">
+          <button class="btn ghost" id="backToStart">← Volver</button>
+          <h2>Niveles: <span id="levelsDiff"></span></h2>
+        </div>
+        <div id="levelsGrid" class="levels"></div>
+        <div class="legend">
+          <span class="pill done">✔ Completado</span>
+          <span class="pill locked">🔒 Bloqueado</span>
+        </div>
+      </section>
+
+      <!-- Juego -->
+      <section id="screen-play" class="card hidden">
+        <div class="play-header">
+          <button class="btn ghost" id="backToLevels">← Niveles</button>
+          <div class="titlewrap">
+            <h2 id="levelTitle">Nivel</h2>
+            <small id="progressMini"></small>
+          </div>
+        </div>
+
+        <div id="questionBox" class="question"></div>
+        <div id="optionsBox" class="options"></div>
+
+        <div class="controls">
+          <button class="btn danger" id="btnResetLevel">Reiniciar Nivel</button>
+          <button class="btn primary" id="btnNext" disabled>Siguiente ▶</button>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+      </section>
+
+      <!-- Resultado de Nivel -->
+      <section id="screen-result" class="card hidden">
+        <h2>Valoración del nivel</h2>
+        <div id="scoreStars" class="stars">★★★★★</div>
+        <p id="scoreLine"></p>
+        <div class="grid2">
+          <button class="btn secondary" id="retryLevel">Reintentar Nivel</button>
+          <button class="btn primary" id="nextLevel">Siguiente Nivel</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Hecho para estudio bíblico — Funciona offline — PWA</small>
+    </footer>
+  </div>
+
+  <script src="./questions.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
